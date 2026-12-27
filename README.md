@@ -1,32 +1,22 @@
-# React + TypeScript + Vite
+# Local Brand Gurus (LBG)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Live Demo:** [https://fir-guru-lbg.web.app/](https://fir-guru-lbg.web.app/)
 
-Currently, two official plugins are available:
+Pure HTML, CSS, and vanilla JavaScript agency & client portal with three interconnected role-based dashboards (**Client**, **Team**, and **Admin & Operations**), backed by `localStorage` and real-time Cloud Firestore sync.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Preset Login Accounts (Password: `123456`)
 
-## React Compiler
+- **Admin (Neeraj):** `admin@lbg.com`
+- **Team (`e1`–`e15`):** `e1@lbg.com` – `e15@lbg.com`
+  - `e1`–`e5`: On Set (Camera / DOP — attendance marked by client only)
+  - `e6`–`e10`: Editors (Office)
+  - `e11`–`e15`: Script Writers / Schedulers (Hybrid — includes Notepad)
+- **Clients (`c1`–`c7`):** `c1@lbg.com` – `c7@lbg.com`
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Files
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- `index.html` — App shell & real-time storage sync code
+- `styles.css` — White & Starbucks Green theme, responsive layouts, and animations
+- `app.js` — All portal logic, state management, calendar mapping, chat, and permissions
+- `cameras/` — SVG camera outlines
+- `svgs/clap.svg` — Animated clapperboard loading indicator
