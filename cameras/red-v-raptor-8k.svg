@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50" fill="none" stroke="#00704A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="RED V-Raptor 8K outline">
+  <rect x="16" y="16" width="36" height="26" rx="2.5"/>
+  <path d="M22 16v-5h22v5"/>
+  <rect x="52" y="22" width="16" height="14" rx="2"/>
+  <line x1="68" y1="20" x2="74" y2="18"/>
+  <line x1="68" y1="38" x2="74" y2="40"/>
+  <line x1="74" y1="18" x2="74" y2="40"/>
+  <rect x="8" y="21" width="8" height="16" rx="1.5"/>
+  <circle cx="34" cy="29" r="7"/>
+  <circle cx="34" cy="29" r="2.5"/>
+</svg>

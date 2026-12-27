@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50" fill="none" stroke="#00704A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="Sony FX3 outline">
+  <path d="M22 14h28v5H22z"/>
+  <rect x="14" y="19" width="44" height="23" rx="3"/>
+  <rect x="58" y="24" width="11" height="13" rx="2"/>
+  <circle cx="36" cy="30.5" r="8"/>
+  <circle cx="36" cy="30.5" r="4"/>
+  <circle cx="51" cy="24" r="1.6"/>
+  <rect x="20" y="12" width="10" height="4" rx="1"/>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Animated green cinema clapperboard">
+  <style>
+    .board-group {
+      transform-origin: 100px 104px;
+      animation: rotateLoop 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .clap-top {
+      transform-origin: 42px 80px;
+      animation: clapLoop 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .spark {
+      transform-origin: 100px 66px;
+      opacity: 0;
+      animation: sparkPop 3.2s ease-out infinite;
+    }
+
+    /* Clap first (0%–34%), then smooth 360° rotate (42%–86%), settle (86%–100%) */
+    @keyframes clapLoop {
+      0%   { transform: rotate(0deg); }
+      14%  { transform: rotate(-28deg); }
+      22%  { transform: rotate(-24deg); }
+      28%  { transform: rotate(0deg); }
+      31%  { transform: rotate(-3deg); }
+      34%  { transform: rotate(0deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes rotateLoop {
+      0%, 27%  { transform: rotate(0deg) scale(1); }
+      29%      { transform: rotate(0deg) scale(1.04); }
+      36%      { transform: rotate(0deg) scale(1); }
+      44%      { transform: rotate(0deg) scale(1); }
+      78%      { transform: rotate(360deg) scale(1); }
+      88%, 100%{ transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes sparkPop {
+      0%, 26%  { opacity: 0; transform: scale(0.6) translateY(4px); }
+      29%      { opacity: 1; transform: scale(1.05) translateY(-2px); }
+      38%, 100%{ opacity: 0; transform: scale(1.25) translateY(-8px); }
+    }
+  </style>
+
+  <!-- Subtle soft mint glow ring -->
+  <circle cx="100" cy="104" r="78" fill="#E8F2ED" opacity="0.55" />
+
+  <g class="board-group">
+    <!-- Spark burst on clap impact -->
+    <g class="spark" stroke="#00704A" stroke-width="3.5" stroke-linecap="round">
+      <line x1="100" y1="54" x2="100" y2="42" />
+      <line x1="80" y1="58" x2="72" y2="48" />
+      <line x1="120" y1="58" x2="128" y2="48" />
+    </g>
+
+    <!-- Main Slate Body -->
+    <rect x="38" y="80" width="124" height="78" rx="11" fill="#00704A" />
+    <rect x="44" y="86" width="112" height="66" rx="7" fill="#1E3932" />
+
+    <!-- Slate Chalk Lines -->
+    <line x1="54" y1="104" x2="146" y2="104" stroke="#E8F2ED" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round" />
+    <line x1="54" y1="122" x2="146" y2="122" stroke="#E8F2ED" stroke-width="2" stroke-opacity="0.35" stroke-linecap="round" />
+    <line x1="88" y1="104" x2="88" y2="142" stroke="#E8F2ED" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round" />
+    <line x1="120" y1="104" x2="120" y2="142" stroke="#E8F2ED" stroke-width="2" stroke-opacity="0.3" stroke-linecap="round" />
+
+    <!-- Small Play Emblem on Slate -->
+    <polygon points="62,130 62,144 74,137" fill="#63D992" />
+    <rect x="96" y="131" width="16" height="5" rx="2.5" fill="#E8F2ED" opacity="0.65" />
+    <rect x="128" y="131" width="14" height="5" rx="2.5" fill="#E8F2ED" opacity="0.45" />
+
+    <!-- Fixed Lower Strip (under hinge) -->
+    <clipPath id="lowerStripClip">
+      <rect x="38" y="74" width="124" height="16" rx="4" />
+    </clipPath>
+    <g clip-path="url(#lowerStripClip)">
+      <rect x="38" y="74" width="124" height="16" fill="#00704A" />
+      <polygon points="50,74 66,74 56,90 40,90" fill="#FFFFFF" opacity="0.92" />
+      <polygon points="82,74 98,74 88,90 72,90" fill="#FFFFFF" opacity="0.92" />
+      <polygon points="114,74 130,74 120,90 104,90" fill="#FFFFFF" opacity="0.92" />
+      <polygon points="146,74 162,74 152,90 136,90" fill="#FFFFFF" opacity="0.92" />
+    </g>
+
+    <!-- Hinged Top Clapper Arm -->
+    <g class="clap-top">
+      <clipPath id="topArmClip">
+        <rect x="38" y="54" width="124" height="20" rx="5" />
+      </clipPath>
+      <g clip-path="url(#topArmClip)">
+        <rect x="38" y="54" width="124" height="20" fill="#00704A" />
+        <polygon points="46,54 62,54 72,74 56,74" fill="#FFFFFF" opacity="0.95" />
+        <polygon points="78,54 94,54 104,74 88,74" fill="#FFFFFF" opacity="0.95" />
+        <polygon points="110,54 126,54 136,74 120,74" fill="#FFFFFF" opacity="0.95" />
+        <polygon points="142,54 158,54 168,74 152,74" fill="#FFFFFF" opacity="0.95" />
+      </g>
+      <rect x="38" y="54" width="124" height="20" rx="5" fill="none" stroke="#1E3932" stroke-width="1.5" opacity="0.25" />
+    </g>
+
+    <!-- Hinge Pivot Plate -->
+    <path d="M38 66 L54 66 L54 88 L38 88 Z" fill="#1E3932" opacity="0.96" />
+    <circle cx="46" cy="72" r="2.8" fill="#E8F2ED" />
+    <circle cx="46" cy="82" r="2.8" fill="#E8F2ED" />
+  </g>
+</svg>

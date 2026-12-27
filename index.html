@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Brand Gurus</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2300704A'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='22' fill='%23FFFFFF'%3ELBG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="lbg-logo-circle" style="width:62px;height:62px">
+            <span class="lbg-logo-text" style="font-size:21px">L<span class="accent">B</span>G</span>
+          </div>
+          <h1>Local Brand Gurus</h1>
+          <p>Sign in to access your workspace</p>
+        </div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input
+              id="login-email"
+              class="input"
+              type="email"
+              placeholder="name@lbg.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              class="input"
+              type="password"
+              placeholder="Enter password (123456)"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <p id="login-error" class="login-error hidden"></p>
+          <button type="submit" class="btn-cream login-submit">Sign In</button>
+        </form>
+
+        <div class="demo-creds">
+          <p class="demo-creds-label">Preset Accounts (password: 123456)</p>
+          <div class="demo-cred-list">
+            <button type="button" class="demo-cred-btn" data-fill-email="c1@lbg.com">
+              <strong>Client Portal</strong>
+              <span>c1@lbg.com – c7@lbg.com</span>
+            </button>
+            <button type="button" class="demo-cred-btn" data-fill-email="e1@lbg.com">
+              <strong>Team Portal</strong>
+              <span>e1@lbg.com – e15@lbg.com</span>
+            </button>
+            <button type="button" class="demo-cred-btn" data-fill-email="admin@lbg.com">
+              <strong>Admin (Neeraj)</strong>
+              <span>admin@lbg.com</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTHENTICATED APP SHELL -->
+    <div id="app-shell" class="app-shell hidden">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Portal Navigation">
+        <div class="sidebar-brand">
+          <button id="brand-home-btn" class="lbg-logo-circle" type="button" title="Go to Home" aria-label="Go to Home">
+            <span class="lbg-logo-text">L<span class="accent">B</span>G</span>
+          </button>
+          <span class="brand-wordmark">Local Brand Gurus</span>
+          <button id="mobile-close-btn" class="icon-btn mobile-only close-sidebar" aria-label="Close menu" type="button">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open menu" type="button">
+              <span data-icon="menu"></span>
+            </button>
+          </div>
+
+          <div class="topbar-right">
+            <div class="account-anchor">
+              <div id="account-hub" class="account-hub" role="region" aria-label="Profile and Notifications">
+                <!-- Zero-Jump Top-Right Anchored Avatar Button -->
+                <button id="account-btn" class="morph-avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-popover" aria-label="Account and notifications">
+                  <span id="header-avatar" class="morph-avatar-initials">RS</span>
+                  <span id="notif-dot" class="notif-dot hidden"></span>
+                </button>
+
+                <!-- Fixed-width Header Name (zero wrap during morph) -->
+                <div class="morph-header-content">
+                  <span id="header-name" class="morph-user-name">Rohan Sharma</span>
+                </div>
+
+                <!-- Inner White Card -->
+                <div class="morph-inner-wrapper">
+                  <div id="account-popover" class="morph-inner-card" role="menu" aria-label="Account and notifications" aria-hidden="true">
+                    <div class="morph-card-lock">
+                      <div class="notif-header morph-stagger morph-s1">
+                        <span>Notifications</span>
+                        <button id="mark-read-btn" class="text-link-emerald" type="button">Clear</button>
+                      </div>
+                      <div id="notif-list" class="notif-list morph-stagger morph-s2"></div>
+                      <div class="account-card-actions">
+                        <button id="settings-btn" class="account-menu-item morph-stagger morph-s3" type="button" role="menuitem">
+                          <span data-icon="settings"></span>
+                          <span>Settings</span>
+                        </button>
+                        <button id="logout-btn" class="account-menu-item danger morph-stagger morph-s4" type="button" role="menuitem">
+                          <span data-icon="logout"></span>
+                          <span>Logout</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="main-content" class="main-content"></main>
+      </div>
+    </div>
+
+    <!-- Reusable Modal -->
+    <div id="modal-root" class="modal-root hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <div>
+            <h3 id="modal-title">Title</h3>
+            <p id="modal-subtitle" class="modal-subtitle"></p>
+          </div>
+          <button class="icon-btn" data-close-modal aria-label="Close modal" type="button">
+            <span data-icon="x"></span>
+          </button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Stack -->
+    <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+    <!-- Cinematic Clapperboard Buffer Overlay -->
+    <div id="app-buffer" class="app-buffer" aria-hidden="true" role="status" aria-live="polite">
+      <div class="app-buffer-inner">
+        <img src="svgs/clap.svg" alt="Loading" class="app-buffer-svg" />
+        <span id="app-buffer-label" class="app-buffer-label">Loading workspace...</span>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-analytics.js";
+      import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyBDQUXjeVyMP4TUYktGddA-T82MmLzCq7E",
+        authDomain: "fir-guru-lbg.firebaseapp.com",
+        projectId: "fir-guru-lbg",
+        storageBucket: "fir-guru-lbg.firebasestorage.app",
+        messagingSenderId: "324415145330",
+        appId: "1:324415145330:web:bd3f83feeb8e94e2f209eb",
+        measurementId: "G-WYXQ419C9G"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      getAnalytics(app);
+      const db = getFirestore(app);
+      const stateRef = doc(db, "lbg_app", "main_state");
+
+      window.__LBG_CLOUD_SYNC = {
+        clientId: Math.random().toString(36).slice(2, 10),
+        async push(payload) {
+          try {
+            await setDoc(stateRef, {
+              state: JSON.parse(JSON.stringify(payload)),
+              updatedAt: Date.now(),
+              updatedBy: this.clientId,
+            });
+          } catch (err) {
+            console.warn("Firebase sync write failed:", err?.message || err);
+          }
+        },
+        subscribe(onRemote, onMissing) {
+          return onSnapshot(
+            stateRef,
+            (snap) => {
+              if (!snap.exists()) {
+                if (onMissing) onMissing();
+                return;
+              }
+              const data = snap.data();
+              if (!data || !data.state) return;
+              if (data.updatedBy === this.clientId) return;
+              onRemote(data.state);
+            },
+            (err) => {
+              console.warn("Firebase sync listener error:", err?.message || err);
+            }
+          );
+        },
+      };
+      window.dispatchEvent(new CustomEvent("lbg-firebase-ready"));
+    </script>
+  </body>
+</html>
